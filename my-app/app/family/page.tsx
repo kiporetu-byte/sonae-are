@@ -56,6 +56,39 @@ export default function FamilyPage() {
     }
   };
 
+  const handleSaveAllergens = async (familyMemberId: string) => {
+    try {
+      console.log("save button clicked", familyMemberId);
+      setMessage("アレルゲン保存中...");
+
+      const res = await fetch(`/api/family/${familyMemberId}/allergens`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          allergens: ["小麦", "卵"],
+        }),
+      });
+
+      const data = await res.json();
+
+      console.log("status:", res.status);
+      console.log("allergen result:", data);
+
+      if (!res.ok) {
+        setMessage(`エラー: ${data.error ?? "保存に失敗しました"}`);
+        return;
+      }
+
+      setMessage("アレルゲンを保存しました");
+      await handleGetFamily();
+    } catch (error) {
+      console.error("save allergens error:", error);
+      setMessage("通信エラーが発生しました");
+    }
+  };
+
   return (
     <main className="p-6">
       <h1 className="text-2xl font-bold">Family Page</h1>
@@ -84,6 +117,14 @@ export default function FamilyPage() {
             <p>続柄: {member.role}</p>
             <p>年齢区分: {member.age_group}</p>
             <p>メモ: {member.notes ?? "なし"}</p>
+            <p>アレルゲン: {member.allergens?.join(", ") || "なし"}</p>
+
+            <button
+              onClick={() => handleSaveAllergens(member.id)}
+              className="rounded bg-orange-600 px-3 py-1 text-white"
+            >
+              アレルゲン保存
+            </button>
           </li>
         ))}
       </ul>
