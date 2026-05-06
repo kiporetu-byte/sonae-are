@@ -1,5 +1,18 @@
 # そなえアレ
 
+※4名でのチーム開発プロジェクトです。
+
+## 自身の担当
+- 認証導線実装
+- family API設計・実装
+- アレルゲン保存機能
+- UI改善（/home, /plan/new）
+- Supabase導入
+- 画面遷移図・設計書作成
+- 通し確認・バグ修正
+
+# そなえアレ
+
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
